@@ -17,14 +17,18 @@ export default function Recipe({ categories, foods }) {
     <View style={styles.container}>
       <Text style={styles.title}>Recipes</Text>
       <View testID="recipesDisplay">
-        <FlatList
-          data={foods}
-          numColumns={2}
-          keyExtractor={(item) => item.idFood}
-          renderItem={renderItem}
-          scrollEnabled={false}
-          columnWrapperStyle={styles.row}
-        />
+        {foods.length === 0 ? (
+          <Text style={styles.emptyText}>No recipes in this category yet.</Text>
+        ) : (
+          <FlatList
+            data={foods}
+            numColumns={2}
+            keyExtractor={(item) => item.idFood}
+            renderItem={renderItem}
+            scrollEnabled={false}
+            columnWrapperStyle={styles.row}
+          />
+        )}
       </View>
     </View>
   );
@@ -72,6 +76,12 @@ const styles = StyleSheet.create({
     color: "#52525B",
     marginBottom: hp(1.5),
   },
+  emptyText: {
+    fontSize: hp(2),
+    color: "#6B7280",
+    textAlign: "center",
+    marginTop: hp(4),
+  },
   loading: {
     marginTop: hp(20),
   },
@@ -79,6 +89,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: hp(1.5),
     flex: 1,
+    maxWidth: "50%",
   },
   articleImage: {
     width: "100%",
@@ -99,6 +110,6 @@ const styles = StyleSheet.create({
     marginTop: hp(0.5),
   },
   row: {
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
   },
 });
